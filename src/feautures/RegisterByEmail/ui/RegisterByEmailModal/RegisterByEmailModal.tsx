@@ -1,4 +1,3 @@
-import { classNames } from '@/shared/lib/helpers/classNames/classNames'
 import { Suspense } from 'react'
 import { RenderPopupByScreen } from '@/shared/UI/Popups'
 import { RegisterByEmailFormAsync } from '../RegisterByEmailForm/RegisterByEmailForm.lazy'
@@ -11,22 +10,17 @@ interface RegisterByEmailModalProps {
 }
 
 export const RegisterByEmailModal = ({ className, isOpen, onClose }: RegisterByEmailModalProps) => {
-	
-	const content = (
-		<Suspense fallback={<Loader/>}>
-			<RegisterByEmailFormAsync
-				onSuccess={onClose}
-			/>
-		</Suspense>
-	)
-	
 	return (
 		<RenderPopupByScreen
-			className={classNames('', {}, [className])}
+			className={className}
 			isOpen={isOpen}
 			onClose={onClose}
 		>
-			{content}
+			<Suspense fallback={<Loader/>}>
+				<RegisterByEmailFormAsync
+					onSuccess={onClose}
+				/>
+			</Suspense>
 		</RenderPopupByScreen>
 	)
 }

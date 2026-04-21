@@ -1,1 +1,0 @@
-export { fetchUserDataAsync } from './fetchUserDataAsync'

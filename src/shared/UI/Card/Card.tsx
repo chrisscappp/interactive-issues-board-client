@@ -1,4 +1,4 @@
-import { classNames, type Mods } from '../../lib/helpers/classNames/classNames'
+import { classNames, type Mods } from '../../lib/functions/classNames/classNames'
 import cls from './Card.module.scss'
 import { memo, type ReactNode } from 'react'
 
@@ -10,11 +10,19 @@ const paddingSize: Record<PaddingSizeType, string> = {
 	'xl': cls.paddingXL
 }
 
+type CardTheme = {
+	primary: 'primary',
+	secondary: 'secondary', 
+	tertiary: 'tertiary',
+	surface: 'surface'
+}
+
 interface CardProps {
 	className?: string,
 	isHover?: boolean,
 	showBorder?: boolean,
 	padding?: PaddingSizeType,
+	theme?: keyof CardTheme,
 	children: ReactNode
 }
 
@@ -24,12 +32,14 @@ export const Card = memo((props: CardProps) => {
 		isHover,
 		showBorder,
 		padding='m',
+		theme='primary',
 		children
 	} = props
 
 	const mods: Mods = {
 		[cls.hover]: isHover,
-		[cls.showBorder]: showBorder
+		[cls.showBorder]: showBorder,
+		[cls[theme]]: true
 	}
 	
 	return (

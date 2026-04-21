@@ -1,28 +1,25 @@
-import { classNames } from '../../lib/helpers/classNames/classNames'
+import { classNames } from '../../lib/functions/classNames/classNames'
 import cls from './CheckBox.module.scss'
 import { Text } from '../Text/Text'
-import { memo, type ReactNode } from 'react'
-import type { UseFormRegisterReturn } from 'react-hook-form'
+import { memo, useState, type ReactNode } from 'react'
 
 export interface CheckboxItem<T> {
-	id: string | number,
-	content: string,
+	content?: string,
+	href?: string,
 	value: T
 }
 
 interface CheckboxProps<T> {
 	className?: string,
-	onChange?: (value: CheckboxItem<T>) => void,
+	onChange?: (value: CheckboxItem<T>[]) => void,
 	items?: CheckboxItem<T>[],
-	activeItems?: CheckboxItem<T>[],
+	defaultActiveItems?: CheckboxItem<T>[],
 	name: string,
 	readonly?: boolean,
 	additionalContent?: ReactNode,
 	defaultChecked?: boolean,
-	error?: string
-
-	// react hook form
-	register?: UseFormRegisterReturn
+	error?: string,
+	label?: string
 }
 
 export const Checkbox = memo(<T extends string>(props: CheckboxProps<T>) => {
@@ -32,57 +29,42 @@ export const Checkbox = memo(<T extends string>(props: CheckboxProps<T>) => {
 		items,
 		onChange,
 		name,
-		activeItems,
+		defaultActiveItems,
 		readonly=false,
 		additionalContent,
 		defaultChecked,
 		error,
-		register
+		label
 	} = props
 
-	const handleOnChange = (item: CheckboxItem<T>) => () => {
-		onChange?.(item)
-	}
+	const [activeItems, setActiveItems] = useState(defaultActiveItems ?? [])
 
-	if (register) {
-		return (
-			<div className={classNames(cls.CheckboxWrap, {}, [className])}>
-				{items?.map((item) => {
-					return (
-						<div 
-							className={classNames(cls.wrap, {}, [])}
-							key={item.value}
-							onClick={handleOnChange?.(item)}
-						>
-							<input 
-								className={cls.checkbox} 
-								type="checkbox" 
-								value={item.value}
-								disabled={readonly}
-								{...register}
-							/>
-							<Text 
-								theme={error ? 'error' : 'primary'}
-								text={item.content} 
-								className={cls.checkboxText}
-							/>
-							{additionalContent}
-						</div>
-					)
-				})}
-			</div>
-		)
+	const handleOnChange = (item: CheckboxItem<T>) => () => {
+		setActiveItems((prevState) => {
+			const finded = prevState.find(i => i.value === item.value)
+			if (finded) {
+				const filteredItems = prevState.filter(i => i.value !== finded.value)
+				onChange?.(filteredItems)
+
+				return filteredItems
+			} else {
+				const newItems = [...prevState, item]
+				onChange?.(newItems)
+
+				return newItems
+			}
+		})
 	}
 
 	return (
 		<div className={classNames(cls.CheckboxWrap, {}, [className])}>
+			{label && <Text className={cls.label} text={label} size="size_sm" theme="secondary" weight="weight_bold" upperCase />}
 			{items?.map((item) => {
-				const checked = activeItems?.find((i) => i.id === item.id)
+				const checked = activeItems?.find((i) => i.value === item.value)
 				return (
 					<div 
 						className={classNames(cls.wrap, {}, [])}
-						key={item.value}
-						onClick={handleOnChange?.(item)}
+						key={`${name}-${item.value}`}
 					>
 						<input 
 							className={cls.checkbox} 
@@ -90,12 +72,14 @@ export const Checkbox = memo(<T extends string>(props: CheckboxProps<T>) => {
 							type="checkbox" 
 							value={item.value}
 							disabled={readonly}
+							onChange={handleOnChange?.(item)}
 							checked={defaultChecked || !!checked}
 						/>
 						<Text 
 							theme={error ? 'error' : 'primary'}
 							text={item.content} 
 							className={cls.checkboxText}
+							size="size_s"
 						/>
 						{additionalContent}
 					</div>

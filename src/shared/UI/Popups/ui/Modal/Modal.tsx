@@ -1,4 +1,4 @@
-import { classNames, type Mods } from '../../../../lib/helpers/classNames/classNames'
+import { classNames, type Mods } from '../../../../lib/functions/classNames/classNames'
 import { memo, type ReactNode } from 'react'
 import { Portal } from '../../../Portal/Portal'
 import CrossIcon from '../../../../assets/icons/cross-black-64.svg'

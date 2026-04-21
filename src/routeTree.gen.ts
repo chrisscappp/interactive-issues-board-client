@@ -22,6 +22,9 @@ const AuthenticatedBoardsLazyRouteImport = createFileRoute(
 const AuthenticatedProfileProfileidLazyRouteImport = createFileRoute(
   '/_authenticated/profile/$profileid',
 )()
+const AuthenticatedBoardsBoardidLazyRouteImport = createFileRoute(
+  '/_authenticated/boards/$boardid',
+)()
 
 const AboutLazyRoute = AboutLazyRouteImport.update({
   id: '/about',
@@ -59,19 +62,29 @@ const AuthenticatedProfileProfileidLazyRoute =
       (d) => d.Route,
     ),
   )
+const AuthenticatedBoardsBoardidLazyRoute =
+  AuthenticatedBoardsBoardidLazyRouteImport.update({
+    id: '/$boardid',
+    path: '/$boardid',
+    getParentRoute: () => AuthenticatedBoardsLazyRoute,
+  } as any).lazy(() =>
+    import('./routes/_authenticated/boards/$boardid.lazy').then((d) => d.Route),
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/forgetPassword': typeof ForgetPasswordRoute
   '/about': typeof AboutLazyRoute
-  '/boards': typeof AuthenticatedBoardsLazyRoute
+  '/boards': typeof AuthenticatedBoardsLazyRouteWithChildren
+  '/boards/$boardid': typeof AuthenticatedBoardsBoardidLazyRoute
   '/profile/$profileid': typeof AuthenticatedProfileProfileidLazyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forgetPassword': typeof ForgetPasswordRoute
   '/about': typeof AboutLazyRoute
-  '/boards': typeof AuthenticatedBoardsLazyRoute
+  '/boards': typeof AuthenticatedBoardsLazyRouteWithChildren
+  '/boards/$boardid': typeof AuthenticatedBoardsBoardidLazyRoute
   '/profile/$profileid': typeof AuthenticatedProfileProfileidLazyRoute
 }
 export interface FileRoutesById {
@@ -80,7 +93,8 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/forgetPassword': typeof ForgetPasswordRoute
   '/about': typeof AboutLazyRoute
-  '/_authenticated/boards': typeof AuthenticatedBoardsLazyRoute
+  '/_authenticated/boards': typeof AuthenticatedBoardsLazyRouteWithChildren
+  '/_authenticated/boards/$boardid': typeof AuthenticatedBoardsBoardidLazyRoute
   '/_authenticated/profile/$profileid': typeof AuthenticatedProfileProfileidLazyRoute
 }
 export interface FileRouteTypes {
@@ -90,9 +104,16 @@ export interface FileRouteTypes {
     | '/forgetPassword'
     | '/about'
     | '/boards'
+    | '/boards/$boardid'
     | '/profile/$profileid'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/forgetPassword' | '/about' | '/boards' | '/profile/$profileid'
+  to:
+    | '/'
+    | '/forgetPassword'
+    | '/about'
+    | '/boards'
+    | '/boards/$boardid'
+    | '/profile/$profileid'
   id:
     | '__root__'
     | '/'
@@ -100,6 +121,7 @@ export interface FileRouteTypes {
     | '/forgetPassword'
     | '/about'
     | '/_authenticated/boards'
+    | '/_authenticated/boards/$boardid'
     | '/_authenticated/profile/$profileid'
   fileRoutesById: FileRoutesById
 }
@@ -154,16 +176,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileProfileidLazyRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/boards/$boardid': {
+      id: '/_authenticated/boards/$boardid'
+      path: '/$boardid'
+      fullPath: '/boards/$boardid'
+      preLoaderRoute: typeof AuthenticatedBoardsBoardidLazyRouteImport
+      parentRoute: typeof AuthenticatedBoardsLazyRoute
+    }
   }
 }
 
+interface AuthenticatedBoardsLazyRouteChildren {
+  AuthenticatedBoardsBoardidLazyRoute: typeof AuthenticatedBoardsBoardidLazyRoute
+}
+
+const AuthenticatedBoardsLazyRouteChildren: AuthenticatedBoardsLazyRouteChildren =
+  {
+    AuthenticatedBoardsBoardidLazyRoute: AuthenticatedBoardsBoardidLazyRoute,
+  }
+
+const AuthenticatedBoardsLazyRouteWithChildren =
+  AuthenticatedBoardsLazyRoute._addFileChildren(
+    AuthenticatedBoardsLazyRouteChildren,
+  )
+
 interface AuthenticatedRouteChildren {
-  AuthenticatedBoardsLazyRoute: typeof AuthenticatedBoardsLazyRoute
+  AuthenticatedBoardsLazyRoute: typeof AuthenticatedBoardsLazyRouteWithChildren
   AuthenticatedProfileProfileidLazyRoute: typeof AuthenticatedProfileProfileidLazyRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedBoardsLazyRoute: AuthenticatedBoardsLazyRoute,
+  AuthenticatedBoardsLazyRoute: AuthenticatedBoardsLazyRouteWithChildren,
   AuthenticatedProfileProfileidLazyRoute:
     AuthenticatedProfileProfileidLazyRoute,
 }

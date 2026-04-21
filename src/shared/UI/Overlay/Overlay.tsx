@@ -1,4 +1,4 @@
-import { classNames } from '../../lib/helpers/classNames/classNames'
+import { classNames } from '../../lib/functions/classNames/classNames'
 import { memo } from 'react'
 import cls from './Overlay.module.scss'
 

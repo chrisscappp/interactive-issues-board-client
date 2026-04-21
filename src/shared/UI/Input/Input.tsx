@@ -1,11 +1,16 @@
-import { classNames, type Mods } from '../../lib/helpers/classNames/classNames'
-import { type ChangeEvent, type FocusEvent, type InputHTMLAttributes, memo, useEffect, useRef, useState } from 'react'
+import { type ChangeEvent, type FocusEvent, type InputHTMLAttributes, memo } from 'react'
 import cls from './Input.module.scss'
 import { Text } from '../Text/Text'
 import { HStack, VStack } from '../Stack'
 import { type UseFormRegisterReturn } from 'react-hook-form'
+import { classNames, type Mods } from '../../lib/functions/classNames/classNames'
 
 type HTMLInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'readOnly' | 'onBlur'>
+
+type InputTheme = {
+	default: 'default',
+	outline: 'outline'
+}
 
 interface InputProps extends HTMLInputProps {
 	className?: string,
@@ -13,13 +18,15 @@ interface InputProps extends HTMLInputProps {
 	fieldId?: string,
 	value?: string | number,
 	placeholder?: string,
+	type?: string,
 	onChange?: (value: string) => void,
 	onBlur?: (e: FocusEvent<HTMLInputElement>) => void,
 	readonly?: boolean,
 	autoFocus?: boolean,
 	label?: string,
+	theme?: keyof InputTheme
 
-	// react hook form
+	// hook form
 	error?: string,
     register?: UseFormRegisterReturn
 }
@@ -31,7 +38,8 @@ export const Input = memo((props: InputProps) => {
 		inputClassName,
 		value,
 		placeholder='Значение',
-		autoFocus,
+		type='text',
+		theme='default',
 		onChange,
 		onBlur,
 		readonly,
@@ -46,50 +54,35 @@ export const Input = memo((props: InputProps) => {
 		onChange: registerOnChange,
 		...restRegister
 	} = register || {}
-	
-	const [isBlur, setIsBlur] = useState(false)
-	const ref = useRef<HTMLInputElement>(null)
-
-	useEffect(() => {
-		if (autoFocus) {
-			ref.current?.focus()
-		}
-	}, [autoFocus])
 
 	const onChangeHandler = (e: ChangeEvent<HTMLInputElement>) => {
 		onChange?.(e.target.value)
 		registerOnChange?.(e)
 	}
 
-	const onFocus = () => {
-		if (!readonly) setIsBlur(true)
-	}
-
 	const onBlurDefault = (e: FocusEvent<HTMLInputElement>) => {
-		setIsBlur(false)
 		onBlur?.(e)
 		registerOnBlur?.(e)
 	}
 
 	const mods: Mods = {
 		[cls.readonly]: readonly,
-		[cls.blur]: isBlur
+		[cls[theme]]: true
 	}
 
 	return (
-    	<VStack className={classNames(cls.wrap, {}, [className])} gap="8" max>
+    	<VStack className={classNames(cls.wrap, {}, [className])} gap="4" max>
       		{(label || error) && (
-				<HStack gap="12" align="center">
-					{label && <Text text={label} />}
-					{error && <Text text={error} theme="error" size="size_s" />}
+				<HStack gap="8" align="center">
+					{label && <Text className={cls.label} text={label} size="size_sm" weight="weight_bold" upperCase />}
+					{error && <Text text={error} size="size_sm" theme="error" upperCase />}
 				</HStack>
 			)}
       		<input
         		className={classNames(cls.Input, mods, [inputClassName])}
         		placeholder={placeholder}
         		readOnly={readonly}
-        		type={otherProps.type ?? 'text'}
-				onFocus={onFocus}
+        		type={type}
 				onBlur={onBlurDefault}
 				onChange={onChangeHandler}
 				value={value}

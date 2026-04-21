@@ -56,3 +56,18 @@ export const InputWithLabelAndError: Story = {
 		error: 'Ошибка ввода'
 	}
 }
+
+export const InputOutline: Story = {
+	args: {
+		placeholder: 'Введите текст',
+		theme: 'outline'
+	}
+}
+
+export const InputOutlineWithValue: Story = {
+	args: {
+		placeholder: 'Введите текст',
+		theme: 'outline',
+		value: '123'
+	}
+}

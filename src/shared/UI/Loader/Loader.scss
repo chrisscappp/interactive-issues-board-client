@@ -1,12 +1,30 @@
 .ui-loader {
-	width: 36px;
-	height: 36px;
 	border-bottom-color: transparent;
 	border-radius: 50%;
 	display: inline-block;
 	box-sizing: border-box;
 	animation: rotation 1s linear infinite;
 	border: 4px solid var(--blue-loader-color);
+}
+
+.ui-loader__size_s {
+	width: 20px;
+	height: 20px;
+}
+
+.ui-loader__size_m {
+	width: 28px;
+	height: 28px;
+}
+
+.ui-loader__size_l {
+	width: 36px;
+	height: 36px;
+}
+
+.ui-loader__size_xl {
+	width: 44px;
+	height: 44px;
 }
 
 .ui-loader__blue {

@@ -3,17 +3,14 @@ import {
 	type CSSProperties, 
 	type FocusEvent, 
 	type TextareaHTMLAttributes, 
-	memo,
-	useEffect, 
-	useMemo, 
-	useRef, 
-	useState
+	memo, 
+	useMemo
 } from 'react'
 import cls from './Textarea.module.scss'
-import { classNames, type Mods } from '../../lib/helpers/classNames/classNames'
 import type { UseFormRegisterReturn } from 'react-hook-form'
 import { HStack, VStack } from '../Stack'
 import { Text } from '../Text/Text'
+import { classNames } from '../../lib/functions/classNames/classNames'
 
 type TextAreaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'onChange' | 'value' | 'readOnly'>
 
@@ -43,8 +40,7 @@ export const Textarea = memo((props: AreaProps) => {
 		readonly,
 		onChange,
 		onBlur,
-		placeholder='Введите значение',
-		autoFocus,
+		placeholder='Значение',
 		height,
 		width,
 		label,
@@ -59,26 +55,12 @@ export const Textarea = memo((props: AreaProps) => {
 		...restRegister
 	} = register || {}
 
-	const [isBlur, setIsBlur] = useState(false)
-	const ref = useRef<HTMLTextAreaElement>(null)
-	
-	useEffect(() => {
-		if (autoFocus) {
-			ref.current?.focus()
-		}
-	}, [autoFocus])
-
 	const onChangeHandler = (e: ChangeEvent<HTMLTextAreaElement>) => {
 		onChange?.(e.target.value)
 		registerOnChange?.(e)
 	}
 
-	const onFocus = () => {
-		if (!readonly) setIsBlur(true)
-	}
-
 	const onBlurDefault = (e: FocusEvent<HTMLTextAreaElement>) => {
-		setIsBlur(false)
 		onBlur?.(e)
 		registerOnBlur?.(e)
 	}
@@ -89,30 +71,22 @@ export const Textarea = memo((props: AreaProps) => {
 			width: width || '100%'
 		}
 	}, [height, width])
-
-	const mods: Mods = {
-		[cls.readonly]: readonly,
-		[cls.blur]: isBlur
-	}
 	
 	return (
-		<VStack className={classNames(cls.wrap, {}, [className])} gap="8" max>
+		<VStack className={classNames(cls.wrap, {}, [className])} gap="4" max>
 			{(label || error) && (
-				<HStack gap="12" align="center">
-					{label && <Text text={label} />}
-					{error && <Text text={error} theme="error" size="size_s" />}
+				<HStack gap="8" align="center">
+					{label && <Text className={cls.label} text={label} size="size_sm" theme="secondary" weight="weight_bold" upperCase />}
+					{error && <Text text={error} size="size_sm" theme="error" upperCase />}
 				</HStack>
 			)}
 			<textarea 
-				ref={ref}
-				className={classNames(cls.TextArea, mods, [className])}
+				className={classNames(cls.TextArea, {[cls.readonly]: readonly}, [className])}
 				value={value}
-				onFocus={onFocus}
 				onBlur={onBlurDefault}
 				onChange={onChangeHandler}
 				readOnly={readonly}
-				placeholder={placeholder || 'Текст'}
-				autoFocus={autoFocus}
+				placeholder={placeholder}
 				style={styles}
 				{...restRegister}
         		{...otherProps}

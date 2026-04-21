@@ -1,8 +1,8 @@
 import './styles/index.scss'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { routeTree } from '../routeTree.gen'
-import { useAuthData } from '@/shared/lib/hooks/useAuthData/useAuthData'
 import { useQueryClient } from '@tanstack/react-query'
+import { useAuth } from './providers/AuthProvider'
 
 const router = createRouter({ 
   routeTree,
@@ -22,11 +22,14 @@ declare module '@tanstack/react-router' {
 function App() {
 
   const queryClient = useQueryClient()
-  const authContext = useAuthData()
+  const authContext = useAuth()
 
   return (
     <div className="app">
-      <RouterProvider router={router} context={{ auth: authContext, queryClient: queryClient }} />
+      <RouterProvider 
+        router={router} 
+        context={{ auth: authContext, queryClient: queryClient }} 
+      />
     </div>
   )
 }

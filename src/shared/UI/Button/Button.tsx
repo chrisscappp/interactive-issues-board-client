@@ -1,4 +1,4 @@
-import { classNames, type Mods } from '@/shared/lib/helpers/classNames/classNames'
+import { classNames, type Mods } from '../../lib/functions/classNames/classNames'
 import cls from './Button.module.scss'
 import { memo, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { Loader, type LoaderTheme } from '../Loader'
@@ -54,7 +54,7 @@ export const Button = memo((props: ButtonProps) => {
 	
 	return (
 		<button className={classNames(cls.Button, mods, [className])} {...otherProps}>
-			{loading ? <Loader theme={loaderTheme}/> : children}
+			{loading ? <Loader theme={loaderTheme} size="size_s" /> : children}
 		</button>
 	)
 })

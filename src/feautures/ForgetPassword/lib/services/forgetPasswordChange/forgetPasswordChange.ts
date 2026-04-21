@@ -15,7 +15,7 @@ export interface ForgetPasswordChangeResponse extends IBaseResponse {
 
 export const forgetPasswordChangeAsync = async (data: ForgetPasswordChangeData) => {
 	try {
-		const response = await $api.post<ForgetPasswordChangeResponse>('/forgetPassword/change', data)
+		const response = await $api.post<ForgetPasswordChangeResponse>('/reset-password', data)
 		
 		if (!response.data) {
 			throw new Error(apiMessages['empty_data'])

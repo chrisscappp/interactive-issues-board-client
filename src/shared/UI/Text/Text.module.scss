@@ -1,3 +1,12 @@
+.title {
+	line-height: 1.47059;
+}
+
+.text {
+	letter-spacing: 0.01em;
+	line-height: 1.47059;
+}
+
 .textPre {
 	.title,
 	.text {
@@ -97,50 +106,59 @@
 	text-align: left;
 }
 
+.size_sm {
+	.title {
+		font-size: var(--font-size-sm-title);
+	}
+	
+	.text {
+		font-size: var(--font-size-sm-text);
+	}
+}
+
 .size_s {
 	.title {
 		font-size: var(--font-size-s-title);
-		line-height: var(--font-line-s-title);
 	}
 
 	.text {
 		font-size: var(--font-size-s-text);
-		line-height: var(--font-line-s-text);
 	}
 }
 
 .size_m {
 	.title {
 		font-size: var(--font-size-m-title);
-		line-height: var(--font-line-m-title);
 	}
 
 	.text {
 		font-size: var(--font-size-m-text);
-		line-height: var(--font-line-m-text);
 	}
 }
 
 .size_l {
 	.title {
 		font-size: var(--font-size-l-title);
-		line-height: var(--font-line-l-title);
 	}
 
 	.text {
 		font-size: var(--font-size-l-text);
-		line-height: var(--font-line-l-text);
 	}
 }
 
 .size_xl {
 	.title {
 		font-size: var(--font-size-xl-title);
-		line-height: var(--font-line-xl-title);
 	}
 
 	.text {
 		font-size: var(--font-size-xl-text);
-		line-height: var(--font-line-xl-text);
+	}
+}
+
+.upper {
+	.title,
+	.text {
+		text-transform: uppercase;
 	}
 }

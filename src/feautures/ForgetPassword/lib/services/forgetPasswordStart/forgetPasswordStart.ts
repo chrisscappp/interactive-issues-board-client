@@ -5,18 +5,14 @@ import { apiMessages } from '@/shared/consts/apiMessages'
 import type { IBaseResponse, IErrorResponseData } from '@/shared/types/api'
 import type { ForgetPasswordBaseFormValues } from '../../types/forgetPassword'
 
-export interface ForgetPasswordStartData extends ForgetPasswordBaseFormValues {
-	link: string
-}
-
 export interface ForgetPasswordStartResponse extends IBaseResponse {
 	email: string,
 	token: string
 }
 
-export const forgetPasswordStartAsync = async (data: ForgetPasswordStartData) => {
+export const forgetPasswordStartAsync = async (data: ForgetPasswordBaseFormValues) => {
 	try {
-		const response = await $api.post<ForgetPasswordStartResponse>('/forgetPassword/start', data)
+		const response = await $api.post<ForgetPasswordStartResponse>('/forgot-password', data)
 		
 		if (!response.data) {
 			throw new Error(apiMessages['empty_data'])

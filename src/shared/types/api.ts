@@ -1,7 +1,7 @@
 import type { ApiMessage } from '../consts/apiMessages'
 
 export interface IGeneral {
-	id: string | number,
+	id: string,
 	createdAt: Date,
 	updatedAt: Date
 }
@@ -11,5 +11,5 @@ export interface IBaseResponse {
 }
 
 export interface IErrorResponseData {
-	message: ApiMessage
+	detail: ApiMessage
 }

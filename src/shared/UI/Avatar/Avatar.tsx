@@ -1,6 +1,8 @@
-import { classNames } from '@/shared/lib/helpers/classNames/classNames'
 import { memo } from 'react'
 import cls from './Avatar.module.scss'
+import { classNames } from '../../lib/functions/classNames/classNames'
+import { AppImage } from '../AppImage/AppImage'
+import { Skeleton } from '../Skeleton/Skeleton'
 
 type AvatarSize = {
 	size_s: 'size_s',
@@ -28,10 +30,17 @@ export const Avatar = memo((props: AvatarProps) => {
 	} = props
 	
 	return (
-		<img 
+		<AppImage
 			className={classNames(cls.Avatar, {[cls[size]]: true}, [className])}
 			src={avatar} 
 			alt={alt}
+			fallback={
+				<Skeleton
+					width="50px"
+					height="50px"
+					border="50%"
+				/>
+			}
 		/>
 	)
 })
