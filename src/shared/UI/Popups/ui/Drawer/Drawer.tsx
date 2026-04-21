@@ -1,7 +1,7 @@
 import { usePopup } from '../../../../lib/hooks/usePopup/usePopup'
 import { memo } from 'react'
 import { Portal } from '../../../Portal'
-import { classNames, type Mods } from '../../../../lib/helpers/classNames/classNames'
+import { classNames, type Mods } from '../../../../lib/functions/classNames/classNames'
 import cls from './Drawer.module.scss'
 import popups from '../../styles/Popups.module.scss'
 import { Overlay } from '../../../Overlay'

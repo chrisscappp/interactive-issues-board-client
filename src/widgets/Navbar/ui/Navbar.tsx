@@ -1,16 +1,14 @@
-import { memo, useCallback, useState } from 'react'
+import { memo } from 'react'
 import cls from './Navbar.module.scss'
-import { classNames } from '@/shared/lib/helpers/classNames/classNames'
+import { classNames } from '@/shared/lib/functions/classNames/classNames'
 import { navbarConfig } from '../lib/consts/navbarConfig'
-import { Link } from '@tanstack/react-router'
 import { HStack } from '@/shared/UI/Stack'
-import { Button } from '@/shared/UI/Button'
-import { AuthByEmailModal } from '@/feautures/AuthByEmail'
-import { RegisterByEmailModal } from '@/feautures/RegisterByEmail'
-import { useAuthData } from '@/shared/lib/hooks/useAuthData/useAuthData'
-import { Dropdown } from '@/shared/UI/Dropdown'
 import { Text } from '@/shared/UI/Text'
-import { Avatar } from '@/shared/UI/Avatar'
+import { useAuth } from '@/app/providers/AuthProvider'
+import { AvatarDropdown } from '@/feautures/AvatarDropdown'
+import { DefaultButtons } from './DefaultButtons/DefaultButtons'
+import { AppLink } from '@/shared/UI/AppLink'
+import type { NavbarRoutesPath } from '@/shared/config/router/types'
 
 interface NavbarProps {
 	className?: string,
@@ -18,85 +16,24 @@ interface NavbarProps {
 
 export const Navbar = memo(({ className }: NavbarProps) => {
 	
-	const [isOpenAuthModal, setIsOpenAuthModal] = useState(false)
-	const [isOpenRegisterModal, setIsOpenRegisterModal] = useState(false)
-	const { onLogout, fetchAuthDataQuery, authData } = useAuthData()
-
-	const onOpenAuthModal = useCallback(() => {
-		setIsOpenAuthModal(true)
-	}, [])
-
-	const onCloseAuthModal = useCallback(() => {
-		setIsOpenAuthModal(false)
-	}, [])
-
-	const onOpenRegisterModal = useCallback(() => {
-		setIsOpenRegisterModal(true)
-	}, [])
-
-	const onCloseRegisterModal = useCallback(() => {
-		setIsOpenRegisterModal(false)
-	}, [])
-
-	const defaultButtons = (
-		<>
-			<Button onClick={onOpenAuthModal} theme="outlineInverted">Войти</Button>
-			<Button onClick={onOpenRegisterModal} theme="backgroundInverted">Регистрация</Button>
-		</>
-	)
-
-	const authButtons = (
-		<Dropdown
-			name="navbar"
-			button={<Avatar avatar={authData?.avatar} />}
-			items={[
-				{
-					content: <Text text="Мой профиль"/>,
-					href: '/profile/$profileid',
-					params: { profileid: String(authData?.id) }
-				},
-				{
-					content: <Text text="Мои доски"/>,
-					href: '/boards'
-				},
-				{
-					content: <Text text="Выйти"/>,
-					onClick: onLogout
-				}
-			]}
-		/>
-	)
+	const { authData, initAuth } = useAuth()
 
 	return (
 		<nav className={classNames(cls.Navbar, {}, [className])}>
-			<HStack className={cls.panel} gap="32" align="center">
+			<HStack gap="20" align="center" max>
 				{Object.entries(navbarConfig).map(([to, title]) => (
-					<Link 
+					<AppLink
 						key={to}
-						to={to} 
-						className={cls.link}
-						activeProps={{ className: cls.linkActive }}
+						to={to as NavbarRoutesPath}
 					>
-						{title}
-					</Link>
+						<Text text={title} theme="invertedPrimary"/>
+					</AppLink>
 				))}
-				{!fetchAuthDataQuery.isLoading && (
-					<HStack className={cls.btns} gap="12">
-						{authData ? authButtons : defaultButtons}
-					</HStack>
-				)}
 			</HStack>
-			{isOpenAuthModal && (
-				<AuthByEmailModal
-					isOpen={isOpenAuthModal}
-					onClose={onCloseAuthModal}
-				/>
-			)}
-			{isOpenRegisterModal && (
-				<RegisterByEmailModal
-					isOpen={isOpenRegisterModal}
-					onClose={onCloseRegisterModal}
-				/>
+			{initAuth && (
+				<HStack gap="12">
+					{authData ? <AvatarDropdown/> : <DefaultButtons/>}
+				</HStack>
 			)}
 		</nav>
 	)

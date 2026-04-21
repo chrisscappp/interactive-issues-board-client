@@ -1,7 +1,6 @@
 import { Card } from '@/shared/UI/Card'
-import { memo } from 'react'
 
-export const MainPage = memo(() => {
+export const MainPage = () => {
 	return (
 		<article>
 			<Card showBorder>
@@ -9,4 +8,4 @@ export const MainPage = memo(() => {
 			</Card>
 		</article>
 	)
-})
+}

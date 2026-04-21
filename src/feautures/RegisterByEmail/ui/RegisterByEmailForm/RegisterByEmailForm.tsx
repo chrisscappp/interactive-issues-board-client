@@ -1,16 +1,16 @@
-import { classNames } from '@/shared/lib/helpers/classNames/classNames'
+import { classNames } from '@/shared/lib/functions/classNames/classNames'
 import { memo, useCallback } from 'react'
 import cls from './RegisterByEmailForm.module.scss'
-import { VStack } from '@/shared/UI/Stack'
+import { HStack, VStack } from '@/shared/UI/Stack'
 import { Text } from '@/shared/UI/Text'
 import { Input } from '@/shared/UI/Input'
 import { Button } from '@/shared/UI/Button'
-import { useForm, type SubmitHandler } from 'react-hook-form'
+import { useForm, type Control, type SubmitHandler } from 'react-hook-form'
 import type { RegisterByEmailFormValues } from '../../lib/types/registerByEmail'
-import { Checkbox } from '@/shared/UI/Checkbox'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { registerByEmailAsync } from '../../lib/services/registerByEmailAsync/registerByEmailAsync'
-import { QueryKey } from '@/shared/consts/queryKeys'
+import { useAuth } from '@/app/providers/AuthProvider'
+import { AgreePersonalData } from '@/entities/AgreePersonalData'
+import { validateEmailRule } from '@/shared/consts/validateRules'
+import { useNavigate } from '@tanstack/react-router'
 
 interface RegisterByEmailFormProps {
 	className?: string,
@@ -24,24 +24,25 @@ const RegisterByEmailForm = memo((props: RegisterByEmailFormProps) => {
 		onSuccess
 	} = props
 
-	const queryClient = useQueryClient()
-	const { register, handleSubmit, formState: { errors }, getValues } = useForm<RegisterByEmailFormValues>()
+	const navigate = useNavigate()
+	const { control, register, handleSubmit, formState: { errors }, getValues } = useForm<RegisterByEmailFormValues>()
+	const { registerMutation: { mutateAsync, isPending, isError, error }} = useAuth()
 
-	const { mutate, isError, isPending, error } = useMutation({
-		mutationFn: registerByEmailAsync,
-		onSuccess: (data) => {
-			onSuccess()
-			queryClient.setQueryData([QueryKey.AUTH, QueryKey.USER], data.user)
-		}
-	})
-
-	const onRegister: SubmitHandler<RegisterByEmailFormValues> = useCallback((data) => {
+	const onRegister: SubmitHandler<RegisterByEmailFormValues> = useCallback(async (data) => {
 		const copyData = { ...data }
 		delete copyData.isAgree
 		delete copyData.repeatPassword
 		
-		mutate(copyData)
-	}, [mutate])
+		const res = await mutateAsync(copyData)
+
+		if (res.user) {
+			onSuccess?.()
+			navigate({ 
+				to: '/profile/$profileid', 
+				params: { profileid: res.user.id }
+			})
+		}
+	}, [mutateAsync, navigate, onSuccess])
 	
 	return (
 		<form onSubmit={handleSubmit(onRegister)}>
@@ -67,10 +68,7 @@ const RegisterByEmailForm = memo((props: RegisterByEmailFormProps) => {
 					placeholder="example@mail.ru"
 					register={{...register('email', { 
 						required: 'Поле является обязательным',
-						pattern: {
-							value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-							message: 'Некорректный email'
-						}
+						pattern: validateEmailRule
 					})}}
 					error={errors.email?.message}
 				/>
@@ -94,18 +92,15 @@ const RegisterByEmailForm = memo((props: RegisterByEmailFormProps) => {
 					})}}
 					error={errors.repeatPassword?.message}
 				/>
-				<Checkbox
-					register={{...register('isAgree', {
-						validate: value => value === 'agree' || 'Дайте согласие'
-					})}}
-					name="confidentional-agree"
-					items={[{ id: 1, content: 'Я согласен(а) с политикой конфиденциальности', value: 'agree' }]}
-					error={errors.isAgree?.message}
+				<AgreePersonalData
+					control={control as unknown as Control<{ isAgree: string }>}
 				/>
-				{isError && <Text text={error.message} theme="error" />}
-				<Button className={cls.btn} type="submit" loading={isPending}>
-					Продолжить
-				</Button>
+				<HStack gap="12" align="center">
+					<Button className={cls.btn} type="submit" loading={isPending}>
+						Продолжить
+					</Button>
+					{isError && <Text text={error.message} theme="error" />}
+				</HStack>
 			</VStack>
 		</form>
 	)

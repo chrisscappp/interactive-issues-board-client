@@ -1,4 +1,3 @@
-import { classNames } from '@/shared/lib/helpers/classNames/classNames'
 import { Suspense } from 'react'
 import { RenderPopupByScreen } from '@/shared/UI/Popups'
 import { AuthByEmailFormAsync } from '../AuthByEmailForm/AuthByEmailForm.lazy'
@@ -11,22 +10,17 @@ interface AuthByEmailModalProps {
 }
 
 export const AuthByEmailModal = ({ className, isOpen, onClose }: AuthByEmailModalProps) => {
-
-	const content = (
-		<Suspense fallback={<Loader/>}>
-			<AuthByEmailFormAsync
-				onSuccess={onClose}
-			/>
-		</Suspense>
-	)
-	
 	return (
 		<RenderPopupByScreen
-			className={classNames('', {}, [className])}
+			className={className}
 			isOpen={isOpen}
 			onClose={onClose}
 		>
-			{content}
+			<Suspense fallback={<Loader/>}>
+				<AuthByEmailFormAsync
+					onSuccess={onClose}
+				/>
+			</Suspense>
 		</RenderPopupByScreen>
 	)
 }

@@ -1,16 +1,15 @@
 .Button {
 	cursor: pointer;
 	color: var(--secondary-text-color);
-	padding: 6px 20px;
-	border-radius: 5px;
+	border-radius: 8px;
 	display: flex;
-	align-items: center;
 	justify-content: center;
+	align-items: center;
 }
 
 .background {
 	background: var(--button-primary);
-	color: var(--secondary-text-color);
+	color: var(--inverted-primary-text-color);
 	border: none;
 
 	&:hover {
@@ -20,7 +19,7 @@
 }
 
 .backgroundInverted {
-	background: var(--secondary-text-color);
+	background: var(--inverted-primary-text-color);
 	color: var(--primary-text-color);
 	border: none;
 
@@ -37,18 +36,18 @@
 
 	&:hover {
 		background: var(--button-primary);
-		color: var(--secondary-text-color);
+		color: var(--inverted-primary-text-color);
 		transition: 0.3s;
 	}
 }
 
 .outlineInverted {
-	border: 1.5px solid var(--secondary-text-color);
+	border: 1.5px solid var(--inverted-primary-text-color);
 	background: none;
-	color: var(--secondary-text-color);
+	color: var(--inverted-primary-text-color);
 
 	&:hover {
-		background: var(--secondary-text-color);
+		background: var(--inverted-primary-text-color);
 		color: var(--primary-text-color);
 		transition: 0.3s;
 	}
@@ -70,7 +69,7 @@
 .error {
 	background: var(--red-light);
 	border: none;
-	color: var(--secondary-text-color);
+	color: var(--inverted-primary-text-color);
 
 	&:hover {
 		opacity: 0.5;
@@ -93,7 +92,7 @@
 .approve {
 	background: var(--approve-light);
 	border: none;
-	color: var(--secondary-text-color);
+	color: var(--inverted-primary-text-color);
 
 	&:hover {
 		opacity: 0.7;
@@ -108,7 +107,7 @@
 
 	&:hover {
 		background: var(--approve-light);
-		color: var(--secondary-text-color);
+		color: var(--inverted-primary-text-color);
 		transition: 0.3s;
 	}
 }
@@ -119,17 +118,17 @@
 }
 
 .size_m {
-	padding: 10px 44px;
+	padding: 10px 52px;
 	font-size: var(--font-size-m-text);
 }
 
 .size_l {
-	padding: 12px 50px;
+	padding: 12px 68px;
 	font-size: var(--font-size-l-text);
 }
 
 .size_xl {
-	padding: 14px 56px;
+	padding: 14px 78px;
 	font-size: var(--font-size-xl-text);
 }
 

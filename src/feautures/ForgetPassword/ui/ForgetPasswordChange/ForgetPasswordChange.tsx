@@ -1,4 +1,4 @@
-import { classNames } from '@/shared/lib/helpers/classNames/classNames'
+import { classNames } from '@/shared/lib/functions/classNames/classNames'
 import { Card } from '@/shared/UI/Card'
 import { VStack } from '@/shared/UI/Stack'
 import { memo, useCallback, useState } from 'react'

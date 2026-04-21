@@ -2,12 +2,13 @@ import { VStack } from '@/shared/UI/Stack'
 import { Navbar } from '@/widgets/Navbar'
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
 import cls from './Root.module.scss'
-import type { UseAuthDataContext } from '@/shared/lib/hooks/useAuthData/useAuthData'
 import { type QueryClient } from '@tanstack/react-query'
+import type { UseAuthHookType } from '@/app/providers/AuthProvider'
+import { NotFoundPage } from '@/pages/NotFoundPage'
 
 export interface RouterContext {
 	queryClient: QueryClient,
-  	auth: UseAuthDataContext
+  	auth: UseAuthHookType
 }
 
 const RootLayout = () => {
@@ -24,6 +25,6 @@ const RootLayout = () => {
 export const Route = createRootRouteWithContext<RouterContext>()({ 
 	component: RootLayout,
 	notFoundComponent: () => {
-		return <h3>sigma</h3>
+		return <NotFoundPage/>
 	}
 })

@@ -1,15 +1,14 @@
-import { useAuthData } from '@/shared/lib/hooks/useAuthData/useAuthData'
+import { useAuth } from '@/app/providers/AuthProvider'
 import { Card } from '@/shared/UI/Card'
 import { useParams } from '@tanstack/react-router'
-import { memo } from 'react'
 
-const ProfilePage = memo(() => {
+const ProfilePage = () => {
 
 	const { profileid } = useParams({
 		from: '/_authenticated/profile/$profileid'
 	})
 
-	const { authData } = useAuthData()
+	const { authData } = useAuth()
 
 	return (
 		<article>
@@ -18,6 +17,6 @@ const ProfilePage = memo(() => {
 			</Card>
 		</article>
 	)
-})
+}
 
 export default ProfilePage

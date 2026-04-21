@@ -1,0 +1,12 @@
+.AppLink {
+	text-decoration: none;
+	transition: 0.3s;
+
+	&:hover {
+		opacity: 0.8;
+	}
+}
+
+.linkAactive {
+	color: #c2c2c2;
+}

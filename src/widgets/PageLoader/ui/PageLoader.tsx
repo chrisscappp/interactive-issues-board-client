@@ -1,4 +1,4 @@
-import { classNames } from '@/shared/lib/helpers/classNames/classNames'
+import { classNames } from '@/shared/lib/functions/classNames/classNames'
 import { memo } from 'react'
 import cls from './PageLoader.module.scss'
 import { Loader } from '@/shared/UI/Loader'

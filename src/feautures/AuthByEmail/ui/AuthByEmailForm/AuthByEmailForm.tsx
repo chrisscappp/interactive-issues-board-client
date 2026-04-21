@@ -1,14 +1,15 @@
-import { classNames } from '@/shared/lib/helpers/classNames/classNames'
+import { classNames } from '@/shared/lib/functions/classNames/classNames'
 import { memo, useCallback } from 'react'
 import cls from './AuthByEmailForm.module.scss'
-import { VStack } from '@/shared/UI/Stack'
+import { HStack, VStack } from '@/shared/UI/Stack'
 import { Text } from '@/shared/UI/Text'
 import { Input } from '@/shared/UI/Input'
 import { Button } from '@/shared/UI/Button'
 import { Link } from '@tanstack/react-router'
 import { useForm, type SubmitHandler } from 'react-hook-form'
 import type { AuthByEmailFormValues } from '../../lib/types/authByEmail'
-import { useAuthData } from '@/shared/lib/hooks/useAuthData/useAuthData'
+import { ForgetPasswordSearchMode } from '@/feautures/ForgetPassword'
+import { useAuth } from '@/app/providers/AuthProvider'
 
 interface AuthByEmailFormProps {
 	className?: string,
@@ -23,7 +24,7 @@ const AuthByEmailForm = memo((props: AuthByEmailFormProps) => {
 	} = props
 
 	const { register, handleSubmit, formState: { errors } } = useForm<AuthByEmailFormValues>()
-	const { loginMutation: { mutateAsync, isPending, isError, error } } = useAuthData()
+	const { loginMutation: { mutateAsync, isPending, isError, error } } = useAuth()
 
 	const onAuth: SubmitHandler<AuthByEmailFormValues> = useCallback(async (data) => {
 		const res = await mutateAsync(data)
@@ -56,7 +57,7 @@ const AuthByEmailForm = memo((props: AuthByEmailFormProps) => {
 					<Link
 						className={cls.forgetPassword} 
 						to='/forgetPassword'
-						search={{ mode: 'base' }}
+						search={{ mode: ForgetPasswordSearchMode.BASE }}
 						target="_blank"
 					>
 						<Text
@@ -66,10 +67,16 @@ const AuthByEmailForm = memo((props: AuthByEmailFormProps) => {
 						/>
 					</Link>
 				</VStack>
-				{isError && <Text text={error.message} theme="error"/>}
-				<Button loading={isPending} type="submit">
-					Войти
-				</Button>
+				<HStack gap="12" align="center" >
+					<Button 
+						size="size_s" 
+						loading={isPending} 
+						type="submit"
+					>
+						Войти
+					</Button>
+					{isError && <Text text={error.message} size="size_s" theme="error"/>}
+				</HStack>
 			</VStack>
 		</form>
 	)

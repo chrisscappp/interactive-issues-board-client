@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { classNames } from '../../lib/helpers/classNames/classNames'
+import { classNames } from '../../lib/functions/classNames/classNames'
 import cls from './Text.module.scss'
 
 type TextTheme = {
@@ -18,6 +18,7 @@ type TextAlign = {
 }
 
 type TextSize = {
+	size_sm: 'size_sm',
 	size_s: 'size_s',
 	size_m: 'size_m',
 	size_l: 'size_l',
@@ -37,7 +38,8 @@ interface TextProps {
 	align?: keyof TextAlign,
 	size?: keyof TextSize,
 	weight?: keyof TextWeight,
-	textPre?: boolean
+	textPre?: boolean,
+	upperCase?: boolean
 }
 
 export const Text = memo((props: TextProps) => {
@@ -49,8 +51,9 @@ export const Text = memo((props: TextProps) => {
 		theme='primary',
 		align='left',
 		size='size_m',
-		weight='weight_normal',
-		textPre=false
+		weight= text ? 'weight_normal' : 'weight_bold',
+		textPre,
+		upperCase
 	} = props
 
 	const mods = {
@@ -58,7 +61,8 @@ export const Text = memo((props: TextProps) => {
 		[cls[align]]: align,
 		[cls[size]]: true,
 		[cls[weight]]: true,
-		[cls.textPre]: textPre
+		[cls.textPre]: textPre,
+		[cls.upper]: upperCase
 	}
 	
 	return (

@@ -1,4 +1,4 @@
-import { classNames } from '@/shared/lib/helpers/classNames/classNames'
+import { classNames } from '../../lib/functions/classNames/classNames'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { memo, type ReactNode, Fragment } from 'react'
 import cls from './Dropdown.module.scss'

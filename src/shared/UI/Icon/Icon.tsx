@@ -1,4 +1,4 @@
-import { classNames, type Mods } from '@/shared/lib/helpers/classNames/classNames'
+import { classNames, type Mods } from '../../lib/functions/classNames/classNames'
 import { memo, type CSSProperties } from 'react'
 import cls from './Icon.module.scss'
 

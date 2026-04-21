@@ -1,10 +1,9 @@
-import { useAuthData } from '@/shared/lib/hooks/useAuthData/useAuthData'
+import { useAuth } from '@/app/providers/AuthProvider'
 import { Card } from '@/shared/UI/Card'
-import { memo } from 'react'
 
-const BoardsPage = memo(() => {
+const BoardsPage = () => {
 
-	const { authData } = useAuthData()
+	const { authData } = useAuth()
 
 	return (
 		<article>
@@ -13,6 +12,6 @@ const BoardsPage = memo(() => {
 			</Card>
 		</article>
 	)
-})
+}
 
 export default BoardsPage
